@@ -82,12 +82,17 @@
 
     <style>
         .diary-sticker {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
+            /* 位置を「画面の右下」にしっかり固定 */
+            position: absolute !important;
+            bottom: 140px !important;
+            right: 460px !important;
+            left: auto !important;
+            top: auto !important;
+
             width: 80px;
             height: 80px;
-            background: #fff;
+            /* 塗りを透過させる（最後の 0.7 が不透明度です） */
+            background: rgba(255, 255, 255, 0.7) !important;
             border: 1px solid #333;
             display: flex;
             align-items: center;
@@ -98,18 +103,21 @@
             font-size: 10px;
             letter-spacing: 0.1em;
             border-radius: 50%;
-            /* 円形にする */
+            z-index: 9999;
+            /* 他の何よりも手前に */
+
+            /* ホバーを滑らかにするための設定 */
+            transition: all 0.3s ease-out;
             transform: rotate(15deg);
-            /* 傾けてステッカー感を出す */
-            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s;
-            z-index: 1000;
+            /* 初期状態で少し傾ける（ステッカーらしさ） */
         }
 
+        /* ホバー時の挙動を上書きされないように強化 */
         .diary-sticker:hover {
-            transform: rotate(0deg) scale(1.1);
-            background: #333;
-            color: #fff;
+            background: #333 !important;
+            color: #fff !important;
+            transform: rotate(0deg) scale(1.1) !important;
+            /* 傾きを戻して少し大きく */
         }
     </style>
 </body>

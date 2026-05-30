@@ -3,22 +3,28 @@ layout: layout.njk
 title: "2026 DIARY"
 ---
 
-<div class="diary-archive" style="padding: 120px 20px; max-width: 600px; margin: 0 auto;">
-    <h1 style="font-size: 14px; letter-spacing: 0.3em; font-weight: normal; margin-bottom: 80px; text-align: center; color: #333;">2026 DIARY</h1>
+{# ここが「基準」になるdivです #}
+<div class="diary-archive" style="position: relative; padding: 50px 20px; max-width: 600px; margin: 0 auto;">
+    
+    {# ステッカーをここに移動（後でCSSで位置を飛ばします） #}
+   
+    <h1 style="font-size: 14px; letter-spacing: 0.3em; font-weight: normal; margin-bottom: 130px; text-align: center; color: #333;">2026 DIARY</h1>
     
     <ul style="list-style: none; padding: 0; margin: 0;">
         {% for post in collections.all | reverse %}
             {% if post.url.includes('/diary/2026/') and post.url != '/diary/2026/' %}
             <li style="margin-bottom: 40px;">
-                <a href="{{ post.url }}" style="text-decoration: none; color: #333; display: flex; flex-direction: column; align-items: flex-start;">
-                    {# エラーの原因だった dateFilter を消して VIEW という固定文字にしました #}
-                    <span style="font-size: 9px; color: #aaa; letter-spacing: 0.1em; margin-bottom: 8px;">
-                        VIEW
-                    </span>
-                    <span style="font-size: 13px; letter-spacing: 0.05em; line-height: 1.6;">
-                        {{ post.data.title }}
-                    </span>
-                </a>
+             <a href="{{ post.url }}" style="text-decoration: none; color: #333; display: flex; flex-direction: column; align-items: flex-start;">
+                {# 日付を表示（2月14日のように整形） #}
+                <span style="font-size: 10px; color: #aaa; letter-spacing: 0.1em; margin-bottom: 5px;">
+                    {{ post.date.getMonth() + 1 }}月{{ post.date.getDate() }}日
+                </span>
+    
+                {# タイトルを表示 #}
+                <span style="font-size: 14px; letter-spacing: 0.05em; line-height: 1.6;">
+                    {{ post.data.title }}
+                </span>
+            </a>
             </li>
             {% endif %}
         {% endfor %}

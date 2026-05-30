@@ -4,15 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ title }} | DIARY</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 80px 40px;
-            font-family: "YuMincho", "Yu Mincho", serif;
-            background-color: #fff;
-            color: #333;
-        }
 
+        
+    
+    <style>
+        <div class="fixed-back-to-top">
+        <a href="/">BACK TO TOP</a>
+        </div>
+
+        <style>
+            
+            .fixed-back-to-top {
+                position: fixed;
+                bottom: 40px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 9998;
+            }
+            .fixed-back-to-top a {
+                text-decoration: none;
+                color: #bbb;
+                font-size: 10px;
+                letter-spacing: 0.2em;
+            }
+         
+                body {
+                margin: 0;
+                padding: 80px 40px;
+                font-family: "YuMincho", "Yu Mincho", serif;
+                background-color: #fff;
+                color: #333;
+                }
+        
         .container {
             max-width: 900px;
             margin: 0 auto;
@@ -72,9 +95,7 @@
             {{ content | safe }}
         </article>
 
-        <nav>
-            <a href="/diary/2026/">BACK TO LIST</a>
-        </nav>
+       
     </div>
 </body>
 
