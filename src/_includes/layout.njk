@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }} | DIARY</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 80px 40px;
+            font-family: "YuMincho", "Yu Mincho", serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .diary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .diary-grid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #f0f0f0;
+            display: block;
+        }
+
+        .diary-content {
+            max-width: 550px;
+            margin: 0 auto;
+            font-size: 13px;
+            line-height: 2.2;
+            letter-spacing: 0.05em;
+        }
+
+        nav {
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        nav a {
+            font-size: 10px;
+            color: #999;
+            text-decoration: none;
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="diary-grid">
+            {% for i in range(1, 51) %}
+            {# /images/ の後に diary/2026/0214/img1.jpg となるように指定します #}
+            <img src="/images{{ page.filePathStem }}/img{{ i }}.jpg" loading="lazy" onerror="this.style.display='none'">
+            {% endfor %}
+        </div>
+
+        <article class="diary-content">
+            {# 日付処理を一切せず、タイトルだけを表示するように変更 #}
+            <h1 style="font-size: 14px; margin-bottom: 30px;">
+                {{ title }}
+            </h1>
+            {{ content | safe }}
+        </article>
+
+        <nav>
+            <a href="/diary/2026/">BACK TO LIST</a>
+        </nav>
+    </div>
+</body>
+
+</html>

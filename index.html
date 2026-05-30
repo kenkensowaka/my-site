@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>KentaroTakaki / Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 50px 20px;
+            text-align: center;
+            font-family: "YuMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+            /* 明朝体 */
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .site-title {
+            position: absolute;
+            top: 20px;
+            /* 上からの距離 */
+            left: 20px;
+            /* 左からの距離 */
+            font-size: 12pt;
+            /* 指定のサイズ */
+            letter-spacing: 0.1em;
+            color: #333;
+            z-index: 10;
+            /* 他の要素より手前に表示 */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 50px;
+        }
+
+        nav li {
+            margin: 10px 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+        }
+
+        a:hover {
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="site-title">kentarotakaki.com</div>
+
+    <div class="container">
+        <img src="main-image.jpg" alt="Work">
+
+        <nav>
+            <ul>
+                <li><a href="statement.html">statement</a></li>
+                <li><a href="works.html">works</a></li>
+                <li><a href="biography.html">biography</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    <a href="/diary/2026/" class="diary-sticker">DIARY</a>
+
+    <style>
+        .diary-sticker {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #333;
+            font-family: serif;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            border-radius: 50%;
+            /* 円形にする */
+            transform: rotate(15deg);
+            /* 傾けてステッカー感を出す */
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .diary-sticker:hover {
+            transform: rotate(0deg) scale(1.1);
+            background: #333;
+            color: #fff;
+        }
+    </style>
+</body>
+
+</html>
