@@ -8,33 +8,27 @@
         
     
     <style>
-        <div class="fixed-back-to-top">
-        <a href="/">BACK TO TOP</a>
-        </div>
+        .fixed-back-to-top {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9998;
+        }
+        .fixed-back-to-top a {
+            text-decoration: none;
+            color: #bbb;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+        }
 
-        <style>
-            
-            .fixed-back-to-top {
-                position: fixed;
-                bottom: 40px;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 9998;
-            }
-            .fixed-back-to-top a {
-                text-decoration: none;
-                color: #bbb;
-                font-size: 10px;
-                letter-spacing: 0.2em;
-            }
-         
-                body {
-                margin: 0;
-                padding: 80px 40px;
-                font-family: "YuMincho", "Yu Mincho", serif;
-                background-color: #fff;
-                color: #333;
-                }
+        body {
+            margin: 0;
+            padding: 80px 40px;
+            font-family: "YuMincho", "Yu Mincho", serif;
+            background-color: #fff;
+            color: #333;
+        }
         
         .container {
             max-width: 900px;
@@ -79,6 +73,15 @@
 </head>
 
 <body>
+    <header style="position:fixed;top:0;left:0;right:0;background:#fff;z-index:9999;">
+        <div class="container" style="padding:18px 40px;text-align:left;">
+            <h1 style="margin:0;font-size:14px;letter-spacing:0.12em;font-weight:400;text-align:left;">
+                <a href="/" style="text-decoration:none;color:#333333;">kentarotakaki.com</a>
+            </h1>
+        </div>
+    </header>
+
+    <div style="height:68px;"></div>
     <div class="container">
         <div class="diary-grid">
             {% for i in range(1, 51) %}
