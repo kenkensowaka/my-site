@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <style>
+    body{font-family:"YuMincho",serif;padding:80px;color:#333}
+    .container{max-width:900px;margin:0 auto}
+    .gallery{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    .gallery img{max-width:calc(33% - 8px);height:auto;display:block}
+    .main-image{max-width:100%;height:auto;display:block}
+    .back{margin-top:24px;display:inline-block}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>{{ title }}</h1>
+    {% if images and images.length %}
+      <img class="main-image" src="/images/works/{{ slug }}/{{ images[0] }}" alt="">
+    {% endif %}
+
+    {% if date %}
+      <div class="meta">{{ date | date("yyyy") }}</div>
+    {% endif %}
+
+    <div class="body" style="white-space:pre-line;margin-top:12px;color:#666;line-height:1.8">{{ content | safe }}</div>
+
+    <div class="gallery" id="gallery"></div>
+    <a class="back" href="/works/">戻る</a>
+  </div>
+
+  <script>
+  (function(){
+    var gallery = document.getElementById('gallery');
+    var base = '/images/works/{{ slug }}/';
+    var max = 25; // allow up to 25 images per request
+    for(var i=0;i<max;i++){
+      (function(i){
+        // If images frontmatter provided, use that list
+        {% if images %}
+        var candidates = {{ images | jsonify }};
+        if(candidates.length){
+          candidates.forEach(function(fn){
+            var img = new Image();
+            img.src = base + fn;
+            img.loading = 'lazy';
+            img.onload = function(){ gallery.appendChild(img); }
+          });
+          return;
+        }
+        {% endif %}
+        // Fallback: try sequential names 1..max
+        var extCandidates=['.jpg','.jpeg','.png','.JPG','.webp'];
+        extCandidates.forEach(function(ext){
+          var img = new Image();
+          img.src = base + (i+1) + ext;
+          img.loading = 'lazy';
+          img.onload = function(){ gallery.appendChild(img); }
+        });
+      })(i);
+    }
+  })();
+  </script>
+</body>
+</html>

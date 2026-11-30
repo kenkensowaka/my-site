@@ -40,6 +40,8 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 15px;
             margin-bottom: 60px;
+            /* hide by default to avoid flash before JS runs */
+            visibility: hidden;
         }
 
         .diary-grid img {
@@ -69,6 +71,49 @@
             text-decoration: none;
             letter-spacing: 0.2em;
         }
+        /* Diary images layout: single centered, multiple -> grid up to 3 columns */
+        .diary-images {
+            display: grid;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        /* Hide images briefly to prevent layout flash until JS arranges them.
+           noscript below will show images when JS is disabled. */
+        .diary-content img {
+            opacity: 0;
+            transition: opacity 180ms ease-in;
+        }
+        .diary-images--ready .diary-images__item img {
+            opacity: 1;
+        }
+        .diary-images--single {
+            justify-items: center;
+            grid-template-columns: 1fr;
+        }
+        .diary-images--single .diary-images__item {
+            max-width: 550px;
+            width: 100%;
+        }
+        .diary-images--grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .diary-images__item img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            max-width: 100%;
+        }
+        @media (max-width: 900px) {
+            .diary-images--grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .diary-images--grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -84,9 +129,16 @@
     <div style="height:68px;"></div>
     <div class="container">
         <div class="diary-grid">
-            {% for i in range(1, 51) %}
-            {# /images/ の後に diary/2026/0214/img1.jpg となるように指定します #}
-            <img src="/images{{ page.filePathStem }}/img{{ i }}.jpg" loading="lazy" onerror="this.style.display='none'">
+            {# Use imageIndex data to only output existing images for this page's folder #}
+            {% set rel = page.filePathStem %}
+            {% if rel and rel[0] != '/' %}
+                {% set rel2 = '/' + rel %}
+            {% else %}
+                {% set rel2 = rel %}
+            {% endif %}
+            {% set imgs = (imageIndex[rel] or imageIndex[rel2] or []) %}
+            {% for img in imgs %}
+                <img src="/images{{ rel }}/{{ img | safe }}" loading="lazy" onerror="this.style.display='none'">
             {% endfor %}
         </div>
 
@@ -97,6 +149,66 @@
             </h1>
             {{ content | safe }}
         </article>
+
+        <script>
+            // Wrap diary content images into a container and add classes depending on count
+            (function(){
+                try{
+                    var article = document.querySelector('.diary-content');
+                    if(!article) return;
+                    var imgs = Array.from(article.querySelectorAll('img'));
+                    if(!imgs.length) {
+                        // reveal any images if present but none matched for some reason
+                        var clearImgs = Array.from(article.querySelectorAll('img'));
+                        clearImgs.forEach(function(i){ i.style.opacity = 1; });
+                        return;
+                    }
+                    var container = document.createElement('div');
+                    container.className = 'diary-images';
+                    if(imgs.length === 1){
+                        container.classList.add('diary-images--single');
+                    } else {
+                        container.classList.add('diary-images--grid');
+                    }
+                    // Insert container before the first image to reserve position
+                    var firstImg = imgs[0];
+                    firstImg.parentNode.insertBefore(container, firstImg);
+                    imgs.forEach(function(img){
+                        var origParent = img.parentNode;
+                        var wrap = document.createElement('div');
+                        wrap.className = 'diary-images__item';
+                        // append wrap into container first
+                        container.appendChild(wrap);
+                        // move image into wrap
+                        wrap.appendChild(img);
+                        // if original parent is empty now, remove it
+                        if(origParent && origParent.childNodes.length === 0){
+                            origParent.parentNode && origParent.parentNode.removeChild(origParent);
+                        }
+                    });
+                    // hide top diary-grid (listing) to avoid showing both
+                    var dg = document.querySelector('.diary-grid');
+                    if(dg) dg.style.display = 'none';
+
+                    // wait for all images to load (or error) before revealing
+                    var loadPromises = imgs.map(function(img){
+                        return new Promise(function(resolve){
+                            if(img.complete && img.naturalWidth){ resolve(); }
+                            else { img.addEventListener('load', resolve); img.addEventListener('error', resolve); }
+                        });
+                    });
+                    Promise.all(loadPromises).then(function(){
+                        container.classList.add('diary-images--ready');
+                    }).catch(function(){ container.classList.add('diary-images--ready'); });
+                }catch(e){ console.error(e); }
+            })();
+        </script>
+
+        <noscript>
+            <style>
+                .diary-content img { opacity: 1 !important; }
+            </style>
+        </noscript>
 
        
     </div>

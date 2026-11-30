@@ -1,0 +1,155 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WORKS | Your Name</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 100px 50px;
+            /* 上下左右に広い余白 */
+            font-family: "YuMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            /* 全体の横幅 */
+            margin: 0 auto;
+        }
+
+        /* 1つの作品ブロック */
+        .work-item {
+            display: flex;
+            /* 写真とテキストを横並びにする */
+            align-items: flex-start;
+            /* 上揃え */
+            margin-bottom: 120px;
+            /* ブロック間の広い余白 */
+        }
+
+        /* 写真部分 */
+        .work-image {
+            flex: 0 0 250pt;
+            /* 横幅を250ptに固定（25% larger） */
+            margin-right: 60px;
+            /* 写真とテキストの間の余白 */
+        }
+
+        .work-image img {
+            /* 長辺を250pxに制限する設定（25% larger） */
+            max-width: 250px;
+            /* 横が250pxを超えないようにする */
+            max-height: 250px;
+            /* 縦が250pxを超えないようにする */
+
+            width: auto;
+            /* 比率を保つ */
+            height: auto;
+            /* 比率を保つ */
+            display: block;
+        }
+
+        /* テキスト部分 */
+        .work-info {
+            flex: 1;
+        }
+
+        .work-title {
+            font-size: 15px;
+            margin: 0 0 15px 0;
+            letter-spacing: 0.15em;
+        }
+
+        .work-description {
+            font-size: 13px;
+            color: #666;
+            letter-spacing: 0.05em;
+            white-space: pre-line;
+            /* Truncate to a few lines in listing; full text available on the work page */
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            /* show 5 lines */
+            line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ナビゲーション */
+        nav {
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+        }
+        .read-more-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: #999; /* gray */
+            text-decoration: none; /* no underline */
+        }
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .work-image { flex: 0 0 180px; }
+            .work-image img { max-width: 180px; max-height: 180px; }
+        }
+        @media (max-width: 600px) {
+            .work-item { flex-direction: column; }
+            .work-image { flex: 0 0 auto; margin-right: 0  ; margin-bottom: 12px; }
+            .work-image img { max-width: 100%; height: auto; max-height: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header style="position:fixed;top:0;left:0;right:0;background:#fff;z-index:9999;">
+        <div class="container" style="padding:18px 40px;text-align:left;">
+            <h1 style="margin:0;font-size:14px;letter-spacing:0.12em;font-weight:400;text-align:left;">
+                <a href="/" style="text-decoration:none;color:#333333;">kentarotakaki.com</a>
+            </h1>
+        </div>
+    </header>
+
+    <div style="height:68px;"></div>
+
+    <div class="container">
+
+        {% for item in collections.works %}
+            <div class="work-item">
+                <div class="work-image">
+                    <a href="{{ item.data.permalink }}">
+                        {% set imgSrc = item.data.slug | imageSrc(item.data.images) %}
+                        <img src="{{ imgSrc }}" alt="{{ item.data.title }}">
+                    </a>
+                </div>
+                <div class="work-info">
+                    <h2 class="work-title">{{ item.data.title }}</h2>
+                    <p class="work-description">{{ item.templateContent | safe }}</p>
+                    <a class="read-more-link" href="{{ item.data.permalink }}">続きを読む</a>
+                </div>
+            </div>
+        {% endfor %}
+
+        <nav>
+            <a href="/">BACK TO TOP</a>
+        </nav>
+
+    </div>
+
+</body>
+
+</html>

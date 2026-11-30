@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+---
+layout: null
+---
+<!DOCTYPE html>
 <html lang="ja">
 
 <head>
@@ -33,18 +37,18 @@
 
         /* 写真部分 */
         .work-image {
-            flex: 0 0 200pt;
-            /* 横幅を200ptに固定 */
+            flex: 0 0 250pt;
+            /* 横幅を250ptに固定（25% larger） */
             margin-right: 60px;
             /* 写真とテキストの間の余白 */
         }
 
         .work-image img {
-            /* 長辺を200pxに制限する設定 */
-            max-width: 200px;
-            /* 横が200pxを超えないようにする */
-            max-height: 200px;
-            /* 縦が200pxを超えないようにする */
+            /* 長辺を250pxに制限する設定（25% larger） */
+            max-width: 250px;
+            /* 横が250pxを超えないようにする */
+            max-height: 250px;
+            /* 縦が250pxを超えないようにする */
 
             width: auto;
             /* 比率を保つ */
@@ -68,6 +72,14 @@
             font-size: 13px;
             color: #666;
             letter-spacing: 0.05em;
+            white-space: pre-line;
+            /* Truncate to a few lines in listing; full text available on the work page */
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            /* show 5 lines */
+            line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         /* ナビゲーション */
@@ -82,87 +94,109 @@
             font-size: 10px;
             letter-spacing: 0.2em;
         }
+
+        .read-more-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: #999;
+            /* gray */
+            text-decoration: none;
+            /* no underline */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .work-image {
+                flex: 0 0 180px;
+            }
+
+            .work-image img {
+                max-width: 180px;
+                max-height: 180px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .work-item {
+                flex-direction: column;
+            }
+
+            .work-image {
+                flex: 0 0 auto;
+                margin-right: 0;
+                margin-bottom: 12px;
+            }
+
+            .work-image img {
+                max-width: 100%;
+                height: auto;
+                max-height: none;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+    <header style="position:fixed;top:0;left:0;right:0;background:#fff;z-index:9999;">
+        <div class="container" style="padding:18px 40px;text-align:left;">
+            <h1 style="margin:0;font-size:14px;letter-spacing:0.12em;font-weight:400;text-align:left;">
+                <a href="/" style="text-decoration:none;color:#333333;">kentarotakaki.com</a>
+            </h1>
+        </div>
+    </header>
 
+    <div style="height:68px;"></div>
 
     <div class="container">
 
+        {% for item in collections.works %}
         <div class="work-item">
             <div class="work-image">
-                <img src="/images/works/taikyo_exhibition.jpg" alt="退去展">
+                <a href="{{ item.data.permalink }}">
+                    {% if item.data.images and item.data.images.length %}
+                    <img src="/images/works/{{ item.data.slug }}/{{ item.data.images[0] }}" alt="{{ item.data.title }}">
+                    {% else %}
+                    <img src="/images/works/{{ item.data.slug }}.jpg" alt="{{ item.data.title }}">
+                    {% endif %}
+                </a>
             </div>
             <div class="work-info">
-                <h2 class="work-title">退去展</h2>
-                <p class="work-description">
-                    2024<br>
-                    住んでいた集合住宅の退去に際して行った個展。これまでの制作をプリントのみならず、生活の中で書いたドローイングや写真集を展示し、閲覧できる空間とした。
-                </p>
+                <h2 class="work-title">{{ item.data.title }}</h2>
+                <p class="work-description">{{ item.templateContent | safe }}</p>
+                <a class="read-more-link" href="{{ item.data.permalink }}">続きを読む</a>
             </div>
         </div>
+        {% endfor %}
 
-        <div class="work-item">
-            <div class="work-image">
-                <img src="/images/works/okumura_exhibition.jpg" alt="奥村雄樹｜我を忘れる身構えの手解きの跡形（我々は数多の知る由もない先行きの面影に湧き立つ）参加">
-            </div>
-            <div class="work-info">
-                <h2 class="work-title">奥村雄樹｜我を忘れる身構えの手解きの跡形（我々は数多の知る由もない先行きの面影に湧き立つ）参加</h2>
-                <p class="work-description">
-                    2024<br>
-                    武蔵野美術大学が運営するギャラリーαMにおけるグループ展への参加。場所に呼応する作品の制作を行い、会場内に点在させた。
-                </p>
-            </div>
-        </div>
+        <nav>
+            <a href="/">BACK TO TOP</a>
+        </nav>
 
-        <div class="container">
+    </div>
 
-            <div class="work-item">
-                <div class="work-image">
-                    <img src="/images/works/sesesession.JPG" alt="作品1">
-                </div>
-                <div class="work-info">
-                    <h2 class="work-title">セセセッション</h2>
-                    <p class="work-description">
-                        2024<br>
-                        鷹の台駅から少し歩いたところにあるギャラリーでのグループ展。住宅でありながら展示室に転用された会場、
-                        まばらに差し込む光に対して波板と煉瓦をを用いた展示台をしつらえ、風景論シリーズを展示した
-                    </p>
-                </div>
-            </div>
+</body>
 
-            <div class="container">
-
-                <div class="work-item">
-                    <div class="work-image">
-                        <img src="/images/works/landscape_theory.JPG" alt="作品1">
-                    </div>
-                    <div class="work-info">
-                        <h2 class="work-title">風景論</h2>
-                        <p class="work-description">
-                            2024<br>
-                            武蔵野美術大学2024年芸術祭にて行った個展。山に登って遠くを見るような視点のみが風景ではなく、日常生活における
-                            コンクリートに囲まれた景色であっても風景と呼べること、について考え、見過ごされた風景のプリントを見過ごされたものとしての梱包資材を用いて立ち上げた
-                        </p>
-                    </div>
-                </div>
+</html>
+</p>
+<a class="read-more-link" href="/works/landscape_theory/">続きを読む</a>
+</div>
+</div>
 
 
-                <nav>
-                    <a href="/">BACK TO TOP</a>
-                </nav>
+<nav>
+    <a href="/">BACK TO TOP</a>
+</nav>
 
-            </div>
-
-            <script type="importmap">
-{
-    "imports": {
-        "gsplat": "https://cdn.jsdelivr.net/npm/gsplat@latest/dist/index.module.js"
-    }
-}
-</script>
+<script type="importmap">
+                    {
+                        "imports": {
+                            "gsplat": "https://cdn.jsdelivr.net/npm/gsplat@latest/dist/index.module.js"
+                        }
+                    }
+                </script>
 
 
 </body>
