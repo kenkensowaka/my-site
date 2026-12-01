@@ -26,7 +26,8 @@ module.exports = () => {
 
   if (fs.existsSync(imagesDir)) walk(imagesDir);
 
-  // sort filenames naturally
-  Object.keys(map).forEach(k => map[k].sort());
+  Object.keys(map).forEach(k => {
+    map[k].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  });
   return map;
 };

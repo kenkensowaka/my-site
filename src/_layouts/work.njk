@@ -14,9 +14,14 @@
 </head>
 <body>
   <div class="container">
+    {% set workImages = images %}
+    {% if not workImages or not workImages.length %}
+      {% set workImages = imageIndex['/works/' + slug] or [] %}
+    {% endif %}
+
     <h1>{{ title }}</h1>
-    {% if images and images.length %}
-      <img class="main-image" src="/images/works/{{ slug }}/{{ images[0] }}" alt="">
+    {% if workImages and workImages.length %}
+      <img class="main-image" src="/images/works/{{ slug }}/{{ workImages[0] }}" alt="{{ title }}">
     {% endif %}
 
     {% if date %}
@@ -26,8 +31,8 @@
     <div class="body" style="white-space:pre-line;margin-top:12px;color:#666;line-height:1.8">{{ content | safe }}</div>
 
     <div class="gallery" id="gallery">
-      {% if images and images.length > 1 %}
-        {% for image in images %}
+      {% if workImages and workImages.length > 1 %}
+        {% for image in workImages %}
           {% if not loop.first %}
             <img src="/images/works/{{ slug }}/{{ image }}" alt="{{ title }}" loading="lazy">
           {% endif %}
@@ -37,7 +42,7 @@
     <a class="back" href="/works/">戻る</a>
   </div>
 
-  {% if not images or not images.length %}
+  {% if not workImages or not workImages.length %}
   <script>
   (function(){
     var gallery = document.getElementById('gallery');

@@ -132,7 +132,11 @@ layout: null
             <div class="work-item">
                 <div class="work-image">
                     <a href="{{ item.data.permalink }}">
-                        {% set imgSrc = item.data.slug | imageSrc(item.data.images) %}
+                        {% set workImages = item.data.images %}
+                        {% if not workImages or not workImages.length %}
+                            {% set workImages = imageIndex['/works/' + item.data.slug] or [] %}
+                        {% endif %}
+                        {% set imgSrc = item.data.slug | imageSrc(workImages) %}
                         <img src="{{ imgSrc }}" alt="{{ item.data.title }}">
                     </a>
                 </div>
