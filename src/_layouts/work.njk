@@ -25,38 +25,35 @@
 
     <div class="body" style="white-space:pre-line;margin-top:12px;color:#666;line-height:1.8">{{ content | safe }}</div>
 
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery" id="gallery">
+      {% if images and images.length > 1 %}
+        {% for image in images %}
+          {% if not loop.first %}
+            <img src="/images/works/{{ slug }}/{{ image }}" alt="{{ title }}" loading="lazy">
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
     <a class="back" href="/works/">戻る</a>
   </div>
 
+  {% if not images or not images.length %}
   <script>
   (function(){
     var gallery = document.getElementById('gallery');
     var base = '/images/works/{{ slug }}/';
-    {% if images %}
-    var candidates = {{ images | jsonify }};
-    if(candidates.length){
-      candidates.slice(1).forEach(function(fn){
-        var img = new Image();
-        img.src = base + fn;
-        img.loading = 'lazy';
-        img.onload = function(){ gallery.appendChild(img); }
-      });
-      return;
-    }
-    {% endif %}
     // Fallback: try sequential names 1..25
     var max = 25;
     var extCandidates=['.jpg','.jpeg','.png','.JPG','.webp'];
     for(var i=1;i<=max;i++){
       extCandidates.forEach(function(ext){
         var img = new Image();
+        img.onload = function(){ gallery.appendChild(img); };
         img.src = base + i + ext;
-        img.loading = 'lazy';
-        img.onload = function(){ gallery.appendChild(img); }
       });
     }
   })();
   </script>
+  {% endif %}
 </body>
 </html>
