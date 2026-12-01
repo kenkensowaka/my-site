@@ -1,7 +1,7 @@
 ---
 title: " 石躍ミチ　個展　みんなで歩いてる気分でひとりで歩く　展示設計"
-date: 2026-11-6~8
-slug: MABF2026
+date: 2026-11-06
+slug: ishiodori-michi-solo-exhibition
 permalink: /works/ishiodori-michi-solo-exhibition/
 layout: work.njk
 ---

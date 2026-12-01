@@ -129,21 +129,22 @@ layout: null
     <div class="container">
 
         {% for item in collections.works %}
+            {% set workSlug = item.data.slug or item.fileSlug %}
             <div class="work-item">
                 <div class="work-image">
-                    <a href="{{ item.data.permalink }}">
+                    <a href="{{ item.url }}">
                         {% set workImages = item.data.images %}
                         {% if not workImages or not workImages.length %}
-                            {% set workImages = imageIndex['/works/' + item.data.slug] or [] %}
+                            {% set workImages = imageIndex['/works/' + workSlug] or [] %}
                         {% endif %}
-                        {% set imgSrc = item.data.slug | imageSrc(workImages) %}
+                        {% set imgSrc = workSlug | imageSrc(workImages) %}
                         <img src="{{ imgSrc }}" alt="{{ item.data.title }}">
                     </a>
                 </div>
                 <div class="work-info">
                     <h2 class="work-title">{{ item.data.title }}</h2>
                     <p class="work-description">{{ item.templateContent | safe }}</p>
-                    <a class="read-more-link" href="{{ item.data.permalink }}">続きを読む</a>
+                    <a class="read-more-link" href="{{ item.url }}">続きを読む</a>
                 </div>
             </div>
         {% endfor %}

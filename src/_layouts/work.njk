@@ -7,21 +7,22 @@
     body{font-family:"YuMincho",serif;padding:80px;color:#333}
     .container{max-width:900px;margin:0 auto}
     .gallery{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-    .gallery img{max-width:calc(33% - 8px);height:auto;display:block}
-    .main-image{max-width:100%;height:auto;display:block}
+    .gallery img{width:auto;max-width:calc(33% - 8px);height:auto;object-fit:contain;display:block}
+    .main-image{width:auto;max-width:100%;height:auto;object-fit:contain;display:block}
     .back{margin-top:24px;display:inline-block}
   </style>
 </head>
 <body>
   <div class="container">
+    {% set workSlug = slug or page.fileSlug %}
     {% set workImages = images %}
     {% if not workImages or not workImages.length %}
-      {% set workImages = imageIndex['/works/' + slug] or [] %}
+      {% set workImages = imageIndex['/works/' + workSlug] or [] %}
     {% endif %}
 
     <h1>{{ title }}</h1>
     {% if workImages and workImages.length %}
-      <img class="main-image" src="/images/works/{{ slug }}/{{ workImages[0] }}" alt="{{ title }}">
+      <img class="main-image" src="/images/works/{{ workSlug }}/{{ workImages[0] }}" alt="{{ title }}">
     {% endif %}
 
     {% if date %}
@@ -34,7 +35,7 @@
       {% if workImages and workImages.length > 1 %}
         {% for image in workImages %}
           {% if not loop.first %}
-            <img src="/images/works/{{ slug }}/{{ image }}" alt="{{ title }}" loading="lazy">
+            <img src="/images/works/{{ workSlug }}/{{ image }}" alt="{{ title }}" loading="lazy">
           {% endif %}
         {% endfor %}
       {% endif %}
@@ -46,7 +47,7 @@
   <script>
   (function(){
     var gallery = document.getElementById('gallery');
-    var base = '/images/works/{{ slug }}/';
+    var base = '/images/works/{{ workSlug }}/';
     // Fallback: try sequential names 1..25
     var max = 25;
     var extCandidates=['.jpg','.jpeg','.png','.JPG','.webp'];
