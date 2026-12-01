@@ -1,10 +1,7 @@
 ---
 title: "”集めているものを見せる”第2回 plastic and plastic age"
 date: 2026-01-01
-slug: taikyo_exhibition
-images:
-  - 1.jpg
-  - 2.jpg
+slug: collection show second
 permalink: /works/taikyo_exhibition/
 layout: work.njk
 ---

@@ -1,4 +1,48 @@
----
-layout: layout.njk
----
-{% include "post.njk" %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | DIARY</title>
+    <link rel="stylesheet" href="/diary/diary.css">
+</head>
+<body>
+    <header class="diary-site-header">
+        <a href="/">kentarotakaki.com</a>
+    </header>
+
+    <main>
+        <article class="diary-content">
+            <h1>{{ title }}</h1>
+
+            {% set rel = page.filePathStem %}
+            {% if rel and rel[0] != '/' %}
+                {% set rel2 = '/' + rel %}
+            {% else %}
+                {% set rel2 = rel %}
+            {% endif %}
+            {% set imgs = imageIndex[rel] or imageIndex[rel2] or [] %}
+            {% set galleryImages = [] %}
+            {% for img in imgs %}
+                {% set imageSrc = '/images' + rel + '/' + img %}
+                {% if not content.includes(imageSrc) %}
+                    {% set _ = galleryImages.push(imageSrc) %}
+                {% endif %}
+            {% endfor %}
+            {% if galleryImages.length %}
+                <div class="diary-images">
+                    {% for imageSrc in galleryImages %}
+                        <img src="{{ imageSrc | safe }}" alt="" loading="lazy">
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {{ content | safe }}
+
+            <nav class="diary-back">
+                <a href="/diary/{{ page.date | date('yyyy') }}/">BACK TO LIST</a>
+            </nav>
+        </article>
+    </main>
+</body>
+</html>

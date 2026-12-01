@@ -13,6 +13,7 @@ module.exports = function (eleventyConfig) {
 
   // 画像フォルダをそのままコピーする設定
   eleventyConfig.addPassthroughCopy("src/images");
+  eleventyConfig.addPassthroughCopy("src/diary/diary.css");
 
   // 作品画像や3Dモデル、CSSなども書き出し対象に含める
   eleventyConfig.addPassthroughCopy("src/works_images");

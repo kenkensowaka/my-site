@@ -2,8 +2,6 @@
 title: "セセセッション"
 date: 2024-01-01
 slug: sesesession
-images:
-  - 1.jpg
 permalink: /works/sesesession/
 layout: work.njk
 ---

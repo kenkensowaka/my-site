@@ -2,8 +2,6 @@
 title: "退去展"
 date: 2024-01-01
 slug: taikyo_exhibition-retire
-images:
-  - 1.jpg
 permalink: /works/taikyo_exhibition-retire/
 layout: work.njk
 ---

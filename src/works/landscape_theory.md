@@ -2,8 +2,6 @@
 title: "風景論"
 date: 2024-01-01
 slug: landscape_theory
-images:
-  - 1.jpg
 permalink: /works/landscape_theory/
 layout: work.njk
 ---

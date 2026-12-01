@@ -1,0 +1,72 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 88px 24px 40px;
+    font-family: "YuMincho", "Yu Mincho", serif;
+    background: #fff;
+    color: #333;
+}
+
+.diary-site-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    padding: 18px 24px;
+    background: #fff;
+}
+
+.diary-site-header a {
+    color: inherit;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+}
+
+.diary-content {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 2.2;
+    letter-spacing: 0.05em;
+}
+
+.diary-content h1 {
+    margin: 40px 0 60px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.diary-content img,
+.diary-images img {
+    max-width: 100%;
+    height: auto;
+}
+
+.diary-images {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.diary-images img {
+    display: block;
+}
+
+.diary-back {
+    margin-top: 100px;
+    margin-bottom: 260px;
+    text-align: center;
+}
+
+.diary-back a {
+    color: #bbb;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+}

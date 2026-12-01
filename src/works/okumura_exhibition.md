@@ -2,8 +2,6 @@
 title: "奥村雄樹｜我を忘れる身構えの手解きの跡形 参加"
 date: 2024-01-01
 slug: okumura_exhibition
-images:
-  - 1.jpg
 permalink: /works/okumura_exhibition/
 layout: work.njk
 ---
